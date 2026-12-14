@@ -143,6 +143,25 @@ describe('calculateQuizResult & WhatsApp sharing', () => {
     const waUrl = buildWhatsAppShareUrl(result, 'Suraj', 'https://doomsday.quiz');
     expect(waUrl.startsWith('https://wa.me/?text=')).toBe(true);
     expect(decodeURIComponent(waUrl)).toContain('*Suraj*');
+
+    // Verify WhatsApp Status limits (<= 700 chars and <= 10 lines) across all 5 ranks
+    const maxName = 'A'.repeat(24);
+    for (const correctCount of [0, 5, 9, 12, 15]) {
+      const rankAnswers: AnswerRecord[] = session.map((q, idx) => ({
+        questionId: q.id,
+        selectedIndex: idx < correctCount ? q.correctIndex : (q.correctIndex + 1) % 4,
+        isCorrect: idx < correctCount,
+      }));
+      const rankResult = calculateQuizResult(session, rankAnswers);
+      const url = buildChallengeUrl(
+        'https://doomsday-quiz-rouge.vercel.app/',
+        rankResult,
+        maxName,
+      );
+      const text = buildShareText(rankResult, maxName, url);
+      expect(text.length).toBeLessThanOrEqual(700);
+      expect(text.split('\n').length).toBeLessThanOrEqual(10);
+    }
   });
 
   it('builds and parses friend challenge URLs safely', () => {

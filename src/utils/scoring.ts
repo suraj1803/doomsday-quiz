@@ -187,14 +187,10 @@ export function buildShareText(
 
   const lines = [
     headline,
-    `🏆 Rank: *${result.rank.title}*`,
-    `🎯 Score: *${result.score}/${result.total}* | 🔥 Best Streak: *${result.bestStreak}*`,
-    '',
+    `🏆 *${result.rank.title}* (*${result.score}/${result.total}* • 🔥 *${result.bestStreak}* streak)`,
     ...rows,
-    '',
     `_${result.rank.doomQuote}_`,
-    '',
-    `Think you know the Multiverse better? Beat my score before Doomsday 👇`,
+    `Beat my score before Doomsday 👇`,
   ];
 
   if (shareUrl) {
