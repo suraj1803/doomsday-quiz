@@ -55,7 +55,7 @@ export function LandingScreen({
       )}
 
       <h1 className="hero-headline">
-        Will Doom Respect You… <span>Or Roast You?</span>
+        Are You Actually Ready for <span>Doomsday</span>?
       </h1>
 
       <p className="hero-lead">
