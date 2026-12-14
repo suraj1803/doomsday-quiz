@@ -1,0 +1,92 @@
+:root {
+  /* Core Doomsday Obsidian, Titanium & Latverian Emerald */
+  --bg-void: #030605;
+  --bg-obsidian: #070d0b;
+  --bg-panel: rgba(5, 10, 8, 0.44);
+  --bg-panel-strong: rgba(5, 10, 8, 0.62);
+  --bg-panel-hover: rgba(12, 24, 19, 0.64);
+
+  /* Latverian Emerald Energy */
+  --emerald-300: #6ee7b7;
+  --emerald-400: #34d399;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --emerald-glow: rgba(16, 185, 129, 0.42);
+  --emerald-soft: rgba(16, 185, 129, 0.16);
+
+  /* Incursion Crimson & Metallic Gold */
+  --crimson-400: #fb7185;
+  --crimson-500: #f43f5e;
+  --crimson-soft: rgba(244, 63, 94, 0.18);
+  --gold-300: #fde68a;
+  --gold-400: #fbbf24;
+  --gold-500: #d4af37;
+
+  /* Typography Colors */
+  --text-primary: #f4f7f5;
+  --text-secondary: #bccbc4;
+  --text-muted: #7f948b;
+
+  /* Brushed Steel Borders */
+  --border-steel: rgba(148, 163, 184, 0.24);
+  --border-steel-strong: rgba(203, 213, 225, 0.42);
+  --border-emerald: rgba(52, 211, 153, 0.52);
+
+  /* Typography Families */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-heading: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 28px 70px rgba(0, 0, 0, 0.62);
+  --shadow-emerald: 0 0 34px rgba(16, 185, 129, 0.34);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes emberFloat {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.75;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(-95vh) translateX(26px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.35)) drop-shadow(0 12px 28px rgba(0, 0, 0, 0.85));
+  }
+  50% {
+    filter: drop-shadow(0 0 30px rgba(52, 211, 153, 0.58)) drop-shadow(0 14px 32px rgba(0, 0, 0, 0.9));
+  }
+}
