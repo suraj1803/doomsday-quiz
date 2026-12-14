@@ -41,7 +41,7 @@ export function LandingScreen({
             <strong>
               {challenge.score}/{challenge.total}
             </strong>{' '}
-            — think you can beat them?
+            — think you can beat?
           </span>
         </div>
       )}
