@@ -33,14 +33,6 @@ export function LandingScreen({
 
   return (
     <section className="landing-hero" aria-label="Avengers: Doomsday Readiness Quiz Introduction">
-      <div className="logo-stage">
-        <img
-          src="/assets/doomsday-logo.png"
-          alt="Marvel Studios Avengers: Doomsday"
-          className="logo-masked"
-        />
-      </div>
-
       {challenge && (
         <div className="challenge-banner" role="status">
           <Flame size={16} />
@@ -54,9 +46,18 @@ export function LandingScreen({
         </div>
       )}
 
-      <h1 className="hero-headline">
-        Are You Actually Ready for <span>Doomsday</span>?
-      </h1>
+      <div className="title-lockup">
+        <h1 className="hero-headline">
+          Are You Actually Ready <span>For</span>
+        </h1>
+        <div className="logo-stage">
+          <img
+            src="/assets/doomsday-logo.png"
+            alt="Marvel Studios Avengers: Doomsday"
+            className="logo-masked"
+          />
+        </div>
+      </div>
 
       <p className="hero-lead">
         {questionCount} balanced MCU &amp; Multiverse questions pulled fresh from a{' '}
